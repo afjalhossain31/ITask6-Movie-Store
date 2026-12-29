@@ -1,0 +1,12 @@
+{
+  "code": "de-DE",
+  "label": "German (Germany)",
+  "genres": ["Action", "Science-Fiction", "Thriller", "Drama", "Komödie", "Horror", "Krimi"],
+  "taglines": ["DIESEN HERBST", "BALD IM KINO", "NUR IM KINO", "DAS WARTEN HAT EIN ENDE"],
+  "titlePatterns": ["Der {adj} {noun}", "{adj} {noun} {num}", "Jenseits des {noun}", "Protokoll {noun}"],
+  "reviewTemplates": [
+    "Ein unvergessliches {genre}-Erlebnis mit atemberaubender Optik.",
+    "Tolle Leistung von {actor}, auch wenn das Tempo in der Mitte nachlässt.",
+    "Ich liebte die Atmosphäre von {title}! Auf jeden Fall sehenswert."
+  ]
+}

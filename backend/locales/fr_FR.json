@@ -1,0 +1,12 @@
+{
+  "code": "fr-FR",
+  "label": "French (France)",
+  "genres": ["Action", "Science-Fiction", "Thriller", "Drame", "Comédie", "Horreur", "Mystère"],
+  "taglines": ["CET AUTOMNE", "BIENTÔT AU CINÉMA", "EXCLUSIVEMENT EN SALLE", "L'ATTENTE EST TERMINÉE"],
+  "titlePatterns": ["Le {adj} {noun}", "{adj} {noun} {num}", "Au-delà du {noun}", "Protocole {noun}"],
+  "reviewTemplates": [
+    "Une expérience {genre} inoubliable avec des visuels époustouflants.",
+    "Excellente performance de {actor}, même si le rythme ralentit au milieu.",
+    "J'ai adoré l'atmosphère de {title} ! À voir absolument."
+  ]
+}

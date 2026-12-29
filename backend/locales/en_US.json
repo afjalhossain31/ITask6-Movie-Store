@@ -1,0 +1,12 @@
+{
+  "code": "en-US",
+  "label": "English (USA)",
+  "genres": ["Action", "Sci-Fi", "Thriller", "Drama", "Comedy", "Horror", "Mystery"],
+  "taglines": ["THIS FALL", "COMING SOON", "ONLY IN THEATERS", "THE WAIT IS OVER"],
+  "titlePatterns": ["The {adj} {noun}", "{adj} {noun} {num}", "Beyond the {noun}", "{noun} Protocol"],
+  "reviewTemplates": [
+    "An unforgettable {genre} experience with stunning visuals.",
+    "Great performance by {actor}, though the pacing slows in the middle.",
+    "Loved the atmosphere of {title}! Definitely worth watching."
+  ]
+}
