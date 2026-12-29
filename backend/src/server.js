@@ -5,6 +5,10 @@ const { generateMovies } = require('./utils/generator');
 const app = express();
 app.use(cors());
 
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'Movie Store API is running' });
+});
+
 app.get('/api/movies', (req, res) => {
   const {
     locale = 'en-US',
@@ -31,5 +35,5 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
-  console.log(`Test API link: http://localhost:${PORT}/api/movies?locale=en-US&seed=123456789012&likes=0.5&reviews=2&page=1`);
+  console.log(`API link: http://localhost:${PORT}/api/movies`);
 });
