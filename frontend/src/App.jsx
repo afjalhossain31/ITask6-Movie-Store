@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+import TrailerPlayer from './components/TrailerPlayer';
 import {
   pageStyle,
   containerStyle,
@@ -237,23 +238,29 @@ export default function App() {
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px', alignItems: 'flex-start' }}>
                               {/* Left: Trailer Preview + Likes Badge */}
                               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '270px' }}>
-                                <div
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setPlayingIndex(isPlaying ? null : m.index);
-                                  }}
-                                  style={trailerBoxStyle(isPlaying)}
-                                >
-                                  <span style={{ fontSize: '10px', letterSpacing: '2px', opacity: 0.9, marginBottom: '6px' }}>
-                                    {isPlaying ? `PLAYING • ${m.actors[0]}` : m.trailer?.tagline || 'COMING SOON'}
-                                  </span>
-                                  <span style={{ fontSize: '18px', fontWeight: 700, textShadow: '0 2px 6px rgba(0,0,0,0.5)' }}>
-                                    {m.title}
-                                  </span>
-                                  <span style={{ marginTop: '10px', fontSize: '11px', background: 'rgba(0,0,0,0.45)', padding: '3px 10px', borderRadius: '12px' }}>
-                                    {isPlaying ? '■ Stop Trailer' : '▶ Play Trailer'}
-                                  </span>
-                                </div>
+                                {isPlaying ? (
+                                  <div style={{ width: '270px', height: '155px' }}>
+                                    <TrailerPlayer movie={m} onClose={() => setPlayingIndex(null)} />
+                                  </div>
+                                ) : (
+                                  <div
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setPlayingIndex(m.index);
+                                    }}
+                                    style={trailerBoxStyle(false)}
+                                  >
+                                    <span style={{ fontSize: '10px', letterSpacing: '2px', opacity: 0.9, marginBottom: '6px' }}>
+                                      {m.trailer?.tagline || 'COMING SOON'}
+                                    </span>
+                                    <span style={{ fontSize: '18px', fontWeight: 700, textShadow: '0 2px 6px rgba(0,0,0,0.5)' }}>
+                                      {m.title}
+                                    </span>
+                                    <span style={{ marginTop: '10px', fontSize: '11px', background: 'rgba(0,0,0,0.45)', padding: '3px 10px', borderRadius: '12px' }}>
+                                      ▶ Play Trailer
+                                    </span>
+                                  </div>
+                                )}
                                 <span style={likesBadgeStyle}>{m.likes} 👍</span>
                               </div>
 
@@ -341,28 +348,34 @@ export default function App() {
               const accent = m.trailer?.accentColor || '#2563eb';
               return (
                 <div key={m.index} style={galleryCardStyle(isExpanded)}>
-                  {/* Card Top: Trailer Freeze Frame / Mini Player */}
-                  <div
-                    onClick={() => setPlayingIndex(isPlaying ? null : m.index)}
-                    style={galleryTrailerStyle(isPlaying, accent)}
-                  >
-                    <span style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(15, 23, 42, 0.75)', fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px' }}>
-                      #{m.index}
-                    </span>
-                    <span style={{ position: 'absolute', top: '10px', right: '10px', background: accent, color: '#ffffff', fontSize: '11px', fontWeight: 600, padding: '3px 8px', borderRadius: '6px' }}>
-                      {m.genre}
-                    </span>
+                  {/* Card Top: Trailer Freeze Frame / Animated Player */}
+                  {isPlaying ? (
+                    <div style={{ height: '165px', width: '100%' }}>
+                      <TrailerPlayer movie={m} onClose={() => setPlayingIndex(null)} />
+                    </div>
+                  ) : (
+                    <div
+                      onClick={() => setPlayingIndex(m.index)}
+                      style={galleryTrailerStyle(false, accent)}
+                    >
+                      <span style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(15, 23, 42, 0.75)', fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px' }}>
+                        #{m.index}
+                      </span>
+                      <span style={{ position: 'absolute', top: '10px', right: '10px', background: accent, color: '#ffffff', fontSize: '11px', fontWeight: 600, padding: '3px 8px', borderRadius: '6px' }}>
+                        {m.genre}
+                      </span>
 
-                    <div style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', opacity: 0.85, marginBottom: '6px' }}>
-                      {isPlaying ? `NOW PLAYING • ${m.actors[0]}` : m.trailer?.tagline || 'COMING SOON'}
+                      <div style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', opacity: 0.85, marginBottom: '6px' }}>
+                        {m.trailer?.tagline || 'COMING SOON'}
+                      </div>
+                      <div style={{ fontSize: '18px', fontWeight: 700, lineHeight: 1.25, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+                        {m.title}
+                      </div>
+                      <div style={{ marginTop: '12px', fontSize: '11px', fontWeight: 600, background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.3)', padding: '4px 12px', borderRadius: '999px' }}>
+                        ▶ Play Trailer
+                      </div>
                     </div>
-                    <div style={{ fontSize: '18px', fontWeight: 700, lineHeight: 1.25, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-                      {m.title}
-                    </div>
-                    <div style={{ marginTop: '12px', fontSize: '11px', fontWeight: 600, background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.3)', padding: '4px 12px', borderRadius: '999px' }}>
-                      {isPlaying ? '■ Stop Trailer' : '▶ Play Trailer'}
-                    </div>
-                  </div>
+                  )}
 
                   {/* Card Body: Info */}
                   <div style={{ padding: '16px 18px 18px' }}>
